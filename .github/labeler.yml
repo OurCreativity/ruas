@@ -1,0 +1,13 @@
+# Labels pull requests by the files they change.
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md"]
+otomatisasi:
+  - changed-files:
+      - any-glob-to-any-file: [".github/workflows/**", ".github/dependabot.yml", ".github/labeler.yml"]
+tes:
+  - changed-files:
+      - any-glob-to-any-file: ["**/__tests__/**", "fixtures/**", "vitest.config.ts"]
+dependensi:
+  - changed-files:
+      - any-glob-to-any-file: ["**/package.json", "pnpm-lock.yaml"]
