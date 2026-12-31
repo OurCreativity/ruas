@@ -1,0 +1,48 @@
+# Greetings, PR labels and stale issues. The logic is shared by all OC Koding repos:
+# https://github.com/OurCreativity/.github/blob/main/.github/workflows/otomatis-komunitas.yml
+name: Community
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_run:
+    workflows: ["PR opened"]
+    types: [completed]
+  schedule:
+    - cron: "47 1 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  community:
+    uses: OurCreativity/.github/.github/workflows/otomatis-komunitas.yml@main
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    with:
+      sapaan_issue: |
+        Thanks for opening your first issue here!
+
+        A maintainer will reply on this page. If you remember something else, just add it in a comment.
+
+        Want to work on it yourself? Say so here, then read [CONTRIBUTING.md](https://github.com/OurCreativity/ruas/blob/main/CONTRIBUTING.md).
+      sapaan_pr: |
+        Thanks for your first pull request here!
+
+        What happens next:
+
+        1. CI runs once a maintainer approves it.
+        2. If a check is red, open **Details** to read the error. Push the fix to the same branch and this PR updates itself.
+        3. A maintainer reviews it, then approves it or leaves feedback.
+
+        Stuck? Ask in a comment.
+      pesan_sepi: |
+        This issue still needs more information and has had no reply for over three weeks. If it stays quiet, it will be closed next week.
+
+        Still seeing the problem? Reply here and it stays open.
+      pesan_tutup: |
+        Closing for now because the requested information is missing. If you have it, reply here and ask to reopen.

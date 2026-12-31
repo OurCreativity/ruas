@@ -1,0 +1,17 @@
+# Does nothing on its own. It only starts community.yml, which labels and greets
+# with write access without ever touching code from the PR.
+name: PR opened
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  start:
+    name: Start labels and greeting
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Labels and greeting follow in community.yml."
